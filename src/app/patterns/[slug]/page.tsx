@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Check, X } from "lucide-react";
 import { CodeExample } from "@/components/patterns/CodeExample";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { SlideUp } from "@/components/motion/SlideUp";
+import { StaggerContainer } from "@/components/motion/StaggerContainer";
 import { categoryDetails } from "@/data/categories";
 import { patterns } from "@/data/patterns";
 import { Badge } from "@/components/ui/Badge";
@@ -74,22 +77,24 @@ export default async function PatternDetailPage({
         </ol>
       </nav>
 
-      <header className="border-b border-slate-200 pb-8">
-        <div className="flex flex-wrap gap-2">
-          <Badge variant={pattern.category}>
-            {categoryDetails[pattern.category].title}
-          </Badge>
-          <Badge variant="outline">{pattern.difficulty}</Badge>
-        </div>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-          {pattern.title}
-        </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
-          {pattern.summary}
-        </p>
-      </header>
+      <FadeIn>
+        <header className="border-b border-slate-200 pb-8">
+          <div className="flex flex-wrap gap-2">
+            <Badge variant={pattern.category}>
+              {categoryDetails[pattern.category].title}
+            </Badge>
+            <Badge variant="outline">{pattern.difficulty}</Badge>
+          </div>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+            {pattern.title}
+          </h1>
+          <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
+            {pattern.summary}
+          </p>
+        </header>
+      </FadeIn>
 
-      <div className="mt-9 grid gap-6 md:grid-cols-2">
+      <StaggerContainer className="mt-9 grid gap-6 md:grid-cols-2">
         <section aria-labelledby="problem-title">
           <Card className="h-full border-amber-200/80 bg-amber-50/50">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-800">
@@ -118,7 +123,7 @@ export default async function PatternDetailPage({
             <p className="mt-3 leading-7 text-slate-700">{pattern.solution}</p>
           </Card>
         </section>
-      </div>
+      </StaggerContainer>
 
       <section className="mt-12" aria-labelledby="tradeoffs-title">
         <div className="mb-5">
@@ -132,7 +137,7 @@ export default async function PatternDetailPage({
             Avantages et inconvénients
           </h2>
         </div>
-        <div className="grid gap-5 md:grid-cols-2">
+        <StaggerContainer className="grid gap-5 md:grid-cols-2">
           <Card>
             <h3 className="flex items-center gap-2 font-bold text-slate-950">
               <Check aria-hidden="true" className="text-emerald-600" size={18} />
@@ -175,54 +180,56 @@ export default async function PatternDetailPage({
               ))}
             </ul>
           </Card>
-        </div>
+        </StaggerContainer>
       </section>
 
-      <section className="mt-12" aria-labelledby="use-cases-title">
-        <p className="text-sm font-semibold text-indigo-700">
-          En pratique
-        </p>
-        <h2
-          id="use-cases-title"
-          className="mt-1 text-2xl font-bold tracking-tight text-slate-950"
-        >
-          Cas d&apos;usage
-        </h2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {pattern.useCases.map((useCase) => (
-            <li
-              key={useCase}
-              className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700"
-            >
-              <span
-                aria-hidden="true"
-                className="mt-2 size-2 shrink-0 rounded-full bg-indigo-500"
-              />
-              {useCase}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SlideUp className="mt-12">
+        <section aria-labelledby="use-cases-title">
+          <p className="text-sm font-semibold text-indigo-700">En pratique</p>
+          <h2
+            id="use-cases-title"
+            className="mt-1 text-2xl font-bold tracking-tight text-slate-950"
+          >
+            Cas d&apos;usage
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {pattern.useCases.map((useCase) => (
+              <li
+                key={useCase}
+                className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mt-2 size-2 shrink-0 rounded-full bg-indigo-500"
+                />
+                {useCase}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </SlideUp>
 
-      <section className="mt-12" aria-labelledby="code-title">
-        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-indigo-700">
-              Voir le pattern en action
+      <SlideUp className="mt-12">
+        <section aria-labelledby="code-title">
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-indigo-700">
+                Voir le pattern en action
+              </p>
+              <h2
+                id="code-title"
+                className="mt-1 text-2xl font-bold tracking-tight text-slate-950"
+              >
+                Exemple TypeScript
+              </h2>
+            </div>
+            <p className="text-sm text-slate-500">
+              Copiez le code pour l&apos;essayer dans votre projet.
             </p>
-            <h2
-              id="code-title"
-              className="mt-1 text-2xl font-bold tracking-tight text-slate-950"
-            >
-              Exemple TypeScript
-            </h2>
           </div>
-          <p className="text-sm text-slate-500">
-            Copiez le code pour l&apos;essayer dans votre projet.
-          </p>
-        </div>
-        <CodeExample code={pattern.codeExample} />
-      </section>
+          <CodeExample code={pattern.codeExample} />
+        </section>
+      </SlideUp>
 
       <div className="mt-10 border-t border-slate-200 pt-6">
         <Link

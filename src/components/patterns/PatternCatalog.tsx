@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { categoryDetails, categoryOrder } from "@/data/categories";
 import type { DesignPattern, PatternCategory } from "@/types/pattern";
+import { StaggerContainer } from "@/components/motion/StaggerContainer";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -91,11 +92,11 @@ export function PatternCatalog({
       </p>
 
       {filteredPatterns.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <StaggerContainer className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filteredPatterns.map((pattern) => (
             <PatternCard key={pattern.slug} pattern={pattern} />
           ))}
-        </div>
+        </StaggerContainer>
       ) : (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
           <h2 className="text-lg font-semibold text-slate-900">

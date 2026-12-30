@@ -3,6 +3,9 @@ import { ArrowRight, BookOpen, Code2, Lightbulb } from "lucide-react";
 import { categoryDetails, categoryOrder } from "@/data/categories";
 import { patterns } from "@/data/patterns";
 import type { DesignPattern } from "@/types/pattern";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { SlideUp } from "@/components/motion/SlideUp";
+import { StaggerContainer } from "@/components/motion/StaggerContainer";
 import { PatternCard } from "@/components/patterns/PatternCard";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -42,7 +45,7 @@ export default function Home() {
           className="absolute -right-20 top-24 -z-10 size-80 rounded-full bg-indigo-200/30 blur-3xl"
         />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-32">
-          <div>
+          <FadeIn>
             <Badge variant="primary">Le guide des patterns en français</Badge>
             <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
               Des patterns solides.
@@ -74,9 +77,9 @@ export default function Home() {
               {patterns.length} fiches détaillées · 3 familles · Exemples en
               TypeScript
             </p>
-          </div>
+          </FadeIn>
 
-          <div className="relative mx-auto w-full max-w-lg">
+          <SlideUp delay={0.08} className="relative mx-auto w-full max-w-lg">
             <Card className="relative border-indigo-100 p-6 shadow-xl shadow-indigo-950/5 sm:p-8">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
@@ -126,7 +129,7 @@ export default function Home() {
               aria-hidden="true"
               className="absolute -bottom-5 -left-5 -z-10 size-28 rounded-3xl bg-violet-200/70"
             />
-          </div>
+          </SlideUp>
         </div>
       </section>
 
@@ -151,7 +154,7 @@ export default function Home() {
             <ArrowRight aria-hidden="true" size={16} />
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <StaggerContainer className="mt-8 grid gap-5 md:grid-cols-3">
           {categoryOrder.map((category, index) => {
             const details = categoryDetails[category];
             const count = patterns.filter(
@@ -162,7 +165,7 @@ export default function Home() {
               <Card
                 key={category}
                 interactive
-                className="flex flex-col"
+                className="flex h-full flex-col"
               >
                 <div className="flex items-center justify-between">
                   <Badge variant={category}>{details.englishTitle}</Badge>
@@ -186,7 +189,7 @@ export default function Home() {
               </Card>
             );
           })}
-        </div>
+        </StaggerContainer>
       </section>
 
       <section className="border-y border-slate-200 bg-white">
@@ -208,11 +211,11 @@ export default function Home() {
               <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <StaggerContainer className="mt-8 grid gap-5 md:grid-cols-3">
             {featuredPatterns.map((pattern) => (
               <PatternCard key={pattern.slug} pattern={pattern} />
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 

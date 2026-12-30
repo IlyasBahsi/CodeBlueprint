@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { StaggerContainer } from "@/components/motion/StaggerContainer";
 import { PatternCard } from "@/components/patterns/PatternCard";
-import { categoryDetails, categoryOrder, isPatternCategory } from "@/data/categories";
+import {
+  categoryDetails,
+  categoryOrder,
+  isPatternCategory,
+} from "@/data/categories";
 import { patterns } from "@/data/patterns";
 
 type CategoryPageProps = {
@@ -61,11 +66,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           {categoryPatterns.length} patterns dans cette catégorie
         </p>
       </header>
-      <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <StaggerContainer className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {categoryPatterns.map((pattern) => (
           <PatternCard key={pattern.slug} pattern={pattern} />
         ))}
-      </div>
+      </StaggerContainer>
     </main>
   );
 }
