@@ -4,9 +4,21 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/contact",
+  },
   title: "Contact",
   description:
     "Une question ou une suggestion pour CodeBlueprint ? Écrivez-nous via le formulaire de contact.",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "CodeBlueprint",
+    title: "Contact | CodeBlueprint",
+    description:
+      "Une question ou une suggestion pour CodeBlueprint ? Écrivez-nous.",
+    url: "/contact",
+  },
 };
 
 export default function ContactPage() {

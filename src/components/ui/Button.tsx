@@ -18,7 +18,7 @@ const variants: Record<ButtonVariant, string> = {
   ghost:
     "bg-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-indigo-600",
   danger:
-    "bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus-visible:outline-rose-600",
+    "bg-rose-700 text-white shadow-sm hover:bg-rose-800 focus-visible:outline-rose-700",
 };
 
 const sizes: Record<ButtonSize, string> = {

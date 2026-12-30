@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { siteUrl } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,6 +17,10 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "CodeBlueprint — Comprendre les Design Patterns",
     template: "%s | CodeBlueprint",
@@ -36,6 +41,7 @@ export const metadata: Metadata = {
     title: "CodeBlueprint — Comprendre les Design Patterns",
     description:
       "Apprenez les Design Patterns avec des explications et des exemples TypeScript en français.",
+    url: "/",
   },
 };
 

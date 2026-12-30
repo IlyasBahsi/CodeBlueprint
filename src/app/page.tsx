@@ -169,7 +169,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-between">
                   <Badge variant={category}>{details.englishTitle}</Badge>
-                  <span className="font-mono text-xs text-slate-400">
+                  <span className="font-mono text-xs text-slate-600">
                     0{index + 1}
                   </span>
                 </div>

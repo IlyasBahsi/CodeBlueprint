@@ -8,6 +8,7 @@ import { SlideUp } from "@/components/motion/SlideUp";
 import { StaggerContainer } from "@/components/motion/StaggerContainer";
 import { categoryDetails } from "@/data/categories";
 import { patterns } from "@/data/patterns";
+import { absoluteUrl } from "@/lib/site";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 
@@ -35,6 +36,9 @@ export async function generateMetadata({
   return {
     title: pattern.title,
     description: pattern.summary,
+    alternates: {
+      canonical: `/patterns/${pattern.slug}`,
+    },
     keywords: [
       pattern.title,
       `${categoryDetails[pattern.category].englishTitle} Design Pattern`,
@@ -44,6 +48,9 @@ export async function generateMetadata({
       title: `${pattern.title} | CodeBlueprint`,
       description: pattern.summary,
       type: "article",
+      locale: "fr_FR",
+      siteName: "CodeBlueprint",
+      url: absoluteUrl(`/patterns/${pattern.slug}`),
     },
   };
 }
@@ -58,10 +65,83 @@ export default async function PatternDetailPage({
     notFound();
   }
 
+  const patternUrl = absoluteUrl(`/patterns/${pattern.slug}`);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: pattern.title,
+        description: pattern.summary,
+        inLanguage: "fr-FR",
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": patternUrl,
+        },
+        articleSection: categoryDetails[pattern.category].title,
+        keywords: [
+          pattern.title,
+          `${categoryDetails[pattern.category].englishTitle} Design Pattern`,
+          "TypeScript",
+        ],
+        author: {
+          "@type": "Organization",
+          name: "CodeBlueprint",
+          url: absoluteUrl("/"),
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "CodeBlueprint",
+          url: absoluteUrl("/"),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Accueil",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Catalogue",
+            item: absoluteUrl("/patterns"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: pattern.title,
+            item: patternUrl,
+          },
+        ],
+      },
+    ],
+  };
+  const structuredDataJson = JSON.stringify(structuredData).replace(
+    /</g,
+    "\\u003c",
+  );
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: structuredDataJson }}
+      />
       <nav aria-label="Fil d'Ariane" className="mb-8">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+          <li>
+            <Link
+              href="/"
+              className="rounded hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            >
+              Accueil
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
           <li>
             <Link
               href="/patterns"

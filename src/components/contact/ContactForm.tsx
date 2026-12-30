@@ -69,7 +69,7 @@ export function ContactForm() {
           minLength={10}
           rows={6}
           placeholder="Comment pouvons-nous vous aider ?"
-          className="w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-100"
+          className="w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-500 hover:border-slate-400 focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-100"
         />
         <p className="text-sm text-slate-500">
           Décrivez votre demande en au moins 10 caractères.

@@ -34,6 +34,17 @@ export async function generateMetadata({
   return {
     title: `Patterns de ${details.title.toLocaleLowerCase("fr")}`,
     description: details.description,
+    alternates: {
+      canonical: `/categories/${category}`,
+    },
+    openGraph: {
+      type: "website",
+      locale: "fr_FR",
+      siteName: "CodeBlueprint",
+      title: `Patterns de ${details.title.toLocaleLowerCase("fr")} | CodeBlueprint`,
+      description: details.description,
+      url: `/categories/${category}`,
+    },
   };
 }
 

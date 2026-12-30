@@ -3,9 +3,21 @@ import { PatternCatalog } from "@/components/patterns/PatternCatalog";
 import { patterns } from "@/data/patterns";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/patterns",
+  },
   title: "Catalogue des Design Patterns",
   description:
     "Parcourez les Design Patterns de création, de structure et de comportement. Recherchez et filtrez les fiches avec des exemples TypeScript en français.",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "CodeBlueprint",
+    title: "Catalogue des Design Patterns | CodeBlueprint",
+    description:
+      "Parcourez les Design Patterns de création, de structure et de comportement avec des exemples TypeScript en français.",
+    url: "/patterns",
+  },
 };
 
 export default function PatternsPage() {

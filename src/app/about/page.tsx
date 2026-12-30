@@ -4,9 +4,21 @@ import { ArrowRight, BookOpen, Code2, Compass } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/about",
+  },
   title: "À propos de CodeBlueprint",
   description:
     "Découvrez la mission de CodeBlueprint : rendre les Design Patterns plus accessibles avec des explications en français et des exemples TypeScript.",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "CodeBlueprint",
+    title: "À propos de CodeBlueprint",
+    description:
+      "Découvrez la mission de CodeBlueprint et son approche pédagogique des Design Patterns.",
+    url: "/about",
+  },
 };
 
 const principles = [
